@@ -9,6 +9,7 @@ An overnight crew of AI agents for the Night Shift hackathon. Tirion writes feat
 | Module | What | State |
 | --- | --- | --- |
 | M01 | Repo skeleton and test harness | Done |
+| M02 | CI and SonarQube gate | In progress |
 
 ## Run the tests
 

@@ -29,4 +29,6 @@ markers = [
 ]
 
 [tool.coverage.run]
-source = ["auditor"]
+include = ["auditor/*", "scripts/*"]
+# Paths in coverage.xml relative to the repo root, so SonarQube can match them to sources.
+relative_files = true
