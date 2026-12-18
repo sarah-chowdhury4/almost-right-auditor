@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "almost-right-auditor"
+version = "0.1.0"
+description = "Overnight Omega agent crew that mutation-tests the day's AI-written code and adds the tests it was missing."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5"]
+
+[tool.setuptools.packages.find]
+include = ["auditor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --import-mode=importlib"
+# The toy target is a fixture with its own pytest.ini; never collect it as part of our suite.
+norecursedirs = ["fixtures", "stubs", ".venv", "node_modules", ".git"]
+markers = [
+    "live: makes a real call to SonarQube, Tirion or GitHub; run by hand only",
+    "e2e: runs the whole crew on the toy target with stubbed tools",
+]
+
+[tool.coverage.run]
+source = ["auditor"]

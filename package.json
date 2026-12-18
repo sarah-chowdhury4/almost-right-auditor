@@ -1,0 +1,20 @@
+{
+  "name": "almost-right-auditor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Omega agent crew for the Almost-Right Auditor",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
